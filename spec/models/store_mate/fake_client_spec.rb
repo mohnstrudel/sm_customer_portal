@@ -54,4 +54,12 @@ RSpec.describe StoreMate::FakeClient do
       expect(client.product(id: "nope")).to be_nil
     end
   end
+
+  describe "#recent_orders" do
+    it "returns the newest orders across all customers" do
+      recent = client.recent_orders(limit: 2)
+      expect(recent.size).to eq(2)
+      expect(recent.first.id).to eq("SM-1002") # placed most recently
+    end
+  end
 end

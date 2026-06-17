@@ -55,6 +55,11 @@ module StoreMate
       ORDERS.select { |o| o[:email] == normalize(email) }.map { |raw| build_order(raw) }
     end
 
+    # Latest orders across all customers — for the admin "live customer preview".
+    def recent_orders(limit: 3)
+      ORDERS.sort_by { |o| o[:placed_days_ago] }.first(limit).map { |raw| build_order(raw) }
+    end
+
     # Email-scoped on purpose: never returns another customer's order.
     def order(id:, email:)
       raw = ORDERS.find { |o| o[:id] == id.to_s.strip && o[:email] == normalize(email) }

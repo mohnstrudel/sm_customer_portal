@@ -26,6 +26,12 @@ module StoreMate
       end
     end
 
+    def recent_orders(limit: 3)
+      Rails.cache.fetch("store_mate/recent_orders/#{limit}", expires_in: ORDERS_TTL) do
+        @source.recent_orders(limit:)
+      end
+    end
+
     def warehouses
       Rails.cache.fetch("store_mate/warehouses", expires_in: WAREHOUSES_TTL) do
         @source.warehouses

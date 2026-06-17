@@ -1,6 +1,23 @@
 de:
-  home:
-    welcome: "Verfolge deine Bestellung und plaudere mit uns – im süßesten Pixel-Universum."
+  tracking:
+    updating: "Status wird aktualisiert"
+  dashboard:
+    title: "Deine Bestellungen"
+    subtitle: "Wähle eine Bestellung, um ihre Reise zu verfolgen."
+    track: "Verfolgen →"
+    empty: "Hier tauchen deine Bestellungen auf, sobald sie angelegt sind."
+  orders:
+    not_found: "Bestellung nicht gefunden."
+    back: "← Alle Bestellungen"
+    title: "Deine Bestellung ist unterwegs!"
+    order_label: "Bestellung"
+    route: "Lieferroute"
+    eta: "Voraussichtlich"
+    done: "Erledigt"
+    items: "Artikel"
+    qty: "Menge:"
+    total: "Gesamt"
+    mascot_note: "Deine Sammelstücke reisen gut gepolstert zu dir – jede Figur wird vor dem Versand einzeln geprüft!"
   auth:
     login_required: "Bitte melde dich an, um fortzufahren."
     logged_out: "Du wurdest abgemeldet."

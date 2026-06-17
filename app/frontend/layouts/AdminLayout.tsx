@@ -10,8 +10,10 @@ type SharedProps = {
 export default function AdminLayout({ children }: { children: ReactNode }) {
   const page = usePage();
   const { admin, flash } = page.props as SharedProps;
-  const navClass = (prefix: string) =>
-    page.url.startsWith(prefix) ? "nav-pill nav-pill-active" : "nav-pill";
+  const navClass = (prefix: string, exact = false) =>
+    (exact ? page.url === prefix : page.url.startsWith(prefix))
+      ? "nav-pill nav-pill-active"
+      : "nav-pill";
 
   return (
     <div className="min-h-screen">
@@ -25,6 +27,9 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
         {admin ? (
           <>
             <nav className="ml-2 flex gap-1">
+              <Link href="/admin" className={navClass("/admin", true)}>
+                Dashboard
+              </Link>
               <Link href="/admin/warehouses" className={navClass("/admin/warehouses")}>
                 Warehouses
               </Link>

@@ -29,6 +29,10 @@ module StoreMate
       body.is_a?(Hash) ? build_order(body) : nil
     end
 
+    def recent_orders(limit: 3)
+      Array(get("/api/portal/orders/recent", limit:)).map { |o| build_order(o) }
+    end
+
     def product(id:)
       body = get("/api/portal/products/#{id}")
       body.is_a?(Hash) ? build_product(body) : nil

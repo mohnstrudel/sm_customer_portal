@@ -1,6 +1,23 @@
 en:
-  home:
-    welcome: "Track your order and chat with us — in the sweetest little pixel universe."
+  tracking:
+    updating: "Status updating"
+  dashboard:
+    title: "Your orders"
+    subtitle: "Pick an order to follow its journey."
+    track: "Track →"
+    empty: "Your orders will show up here as soon as they're created."
+  orders:
+    not_found: "Order not found."
+    back: "← All orders"
+    title: "Your order is on its way!"
+    order_label: "Order"
+    route: "Delivery route"
+    eta: "Estimated"
+    done: "Done"
+    items: "Items"
+    qty: "Qty:"
+    total: "Total"
+    mascot_note: "Your collectibles travel well-cushioned to you – every figure is inspected before shipping!"
   auth:
     login_required: "Please sign in to continue."
     logged_out: "You have been signed out."

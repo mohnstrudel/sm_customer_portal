@@ -27,9 +27,12 @@ Rails.application.routes.draw do
     resources :warehouses, only: %i[index] do
       post :sync, on: :collection
     end
-    root to: "warehouses#index"
+    get "dashboard", to: "dashboard#index"
+    root to: "dashboard#index"
   end
 
+  resources :orders, only: %i[show]
+
   # Defines the root path route ("/")
-  root "home#index"
+  root "dashboard#index"
 end
