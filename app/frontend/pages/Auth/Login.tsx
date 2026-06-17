@@ -1,5 +1,6 @@
 import { Head, useForm } from "@inertiajs/react";
 import type { FormEvent } from "react";
+import FigureIcon from "@/components/FigureIcon";
 
 type LoginProps = {
   magic_link_path: string;
@@ -24,42 +25,39 @@ export default function Login({ magic_link_path, t }: LoginProps) {
     <>
       <Head title={t.title} />
 
-      <section className="mx-auto max-w-md border-4 border-espresso bg-vanilla p-6 shadow-[6px_6px_0_0] shadow-espresso">
-        <h1 className="font-display text-xl text-espresso">{t.title}</h1>
-        <p className="mt-2 text-sm text-espresso/70">{t.hint}</p>
+      <div className="mx-auto max-w-md">
+        <div className="mb-6 flex flex-col items-center">
+          <FigureIcon className="h-[92px] w-[78px] [animation:bob_1.6s_ease-in-out_infinite]" />
+          <h1 className="mt-3.5 font-display text-3xl">{t.title}</h1>
+          <p className="mt-1 text-center text-muted">{t.hint}</p>
+        </div>
 
-        <form onSubmit={submit} className="mt-6 flex flex-col gap-4">
-          <label className="flex flex-col gap-1 font-pixel text-sm">
-            {t.order_number}
+        <div className="card rounded-3xl p-7">
+          <form onSubmit={submit}>
+            <label className="label-eyebrow">{t.order_number}</label>
             <input
               type="text"
               value={form.data.order_number}
-              onChange={(event) => form.setData("order_number", event.target.value)}
+              onChange={(e) => form.setData("order_number", e.target.value)}
               autoComplete="off"
-              className="border-2 border-espresso bg-cream px-3 py-2 outline-none focus:border-strawberry"
+              className="input mb-4"
             />
-          </label>
 
-          <label className="flex flex-col gap-1 font-pixel text-sm">
-            {t.email}
+            <label className="label-eyebrow">{t.email}</label>
             <input
               type="email"
               value={form.data.email}
-              onChange={(event) => form.setData("email", event.target.value)}
+              onChange={(e) => form.setData("email", e.target.value)}
               autoComplete="email"
-              className="border-2 border-espresso bg-cream px-3 py-2 outline-none focus:border-strawberry"
+              className="input mb-6"
             />
-          </label>
 
-          <button
-            type="submit"
-            disabled={form.processing}
-            className="mt-2 cursor-pointer border-2 border-espresso bg-strawberry px-4 py-2 font-pixel text-vanilla shadow-[4px_4px_0_0] shadow-espresso active:translate-x-[2px] active:translate-y-[2px] active:shadow-none disabled:opacity-60"
-          >
-            {t.submit}
-          </button>
-        </form>
-      </section>
+            <button type="submit" disabled={form.processing} className="btn btn-primary btn-block text-lg">
+              {t.submit}
+            </button>
+          </form>
+        </div>
+      </div>
     </>
   );
 }

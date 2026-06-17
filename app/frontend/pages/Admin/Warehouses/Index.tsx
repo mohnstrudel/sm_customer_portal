@@ -21,65 +21,59 @@ export default function AdminWarehouses({ warehouses, steps, sync_path, unmapped
   return (
     <>
       <Head title="Warehouse-Mapping" />
-      <div className="flex items-center justify-between">
-        <h1 className="font-display text-xl">Warehouse-Mapping</h1>
-        <button
-          onClick={() => router.post(sync_path)}
-          className="cursor-pointer border-2 border-cream/40 bg-blueberry px-4 py-2 text-sm text-cream"
-        >
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h1 className="font-display text-2xl">Warehouse-Mapping</h1>
+          {unmapped_count > 0 ? (
+            <p className="mt-1 text-sm font-semibold text-amber-ink">
+              {unmapped_count} Warehouse(s) noch nicht gemappt.
+            </p>
+          ) : null}
+        </div>
+        <button onClick={() => router.post(sync_path)} className="btn btn-primary btn-sm">
           Aus StoreMate synchronisieren
         </button>
       </div>
 
-      {unmapped_count > 0 ? (
-        <p className="mt-2 text-sm text-honey">{unmapped_count} Warehouse(s) noch nicht gemappt.</p>
-      ) : null}
-
-      <table className="mt-4 w-full text-sm">
-        <thead>
-          <tr className="text-left text-cream/60">
-            <th className="py-2">Warehouse (StoreMate)</th>
-            <th>Kundenschritt</th>
-            <th>Zuletzt synchronisiert</th>
-          </tr>
-        </thead>
-        <tbody>
+      <div className="panel mt-5">
+        <div className="grid grid-cols-[1fr_240px_160px] gap-3 panel-head eyebrow">
+          <span>Warehouse (StoreMate)</span>
+          <span>Kundenschritt</span>
+          <span>Zuletzt synchronisiert</span>
+        </div>
+        <div className="px-5">
           {warehouses.map((w) => (
-            <tr
+            <div
               key={w.id}
-              className={w.step_id ? "border-t border-cream/10" : "border-t border-cream/10 bg-honey/10"}
+              className={`grid grid-cols-[1fr_240px_160px] items-center gap-3 border-b border-divider py-3 ${
+                w.step_id ? "" : "bg-amber-bg/50"
+              }`}
             >
-              <td className="py-2">
-                {w.name} <span className="text-cream/40">({w.warehouse_id})</span>
-              </td>
-              <td>
-                <select
-                  defaultValue={w.step_id ?? ""}
-                  onChange={(e) => router.patch(w.update_path, { warehouse_step_id: e.target.value })}
-                  className="border-2 border-cream/30 bg-cocoa px-2 py-1"
-                >
-                  <option value="">— nicht gemappt —</option>
-                  {steps.map((s) => (
-                    <option key={s.id} value={s.id}>
-                      {s.title}
-                    </option>
-                  ))}
-                </select>
-              </td>
-              <td className="text-cream/40">
+              <span className="font-display font-medium">
+                {w.name} <span className="text-faint">({w.warehouse_id})</span>
+              </span>
+              <select
+                defaultValue={w.step_id ?? ""}
+                onChange={(e) => router.patch(w.update_path, { warehouse_step_id: e.target.value })}
+                className="input py-2"
+              >
+                <option value="">— nicht gemappt —</option>
+                {steps.map((s) => (
+                  <option key={s.id} value={s.id}>
+                    {s.title}
+                  </option>
+                ))}
+              </select>
+              <span className="text-sm text-faint">
                 {w.synced_at ? new Date(w.synced_at).toLocaleString() : "—"}
-              </td>
-            </tr>
+              </span>
+            </div>
           ))}
           {warehouses.length === 0 ? (
-            <tr>
-              <td colSpan={3} className="py-4 text-cream/50">
-                Noch keine Warehouses. Klick auf „Aus StoreMate synchronisieren".
-              </td>
-            </tr>
+            <div className="py-6 text-muted">Noch keine Warehouses. Klick auf „Aus StoreMate synchronisieren".</div>
           ) : null}
-        </tbody>
-      </table>
+        </div>
+      </div>
     </>
   );
 }

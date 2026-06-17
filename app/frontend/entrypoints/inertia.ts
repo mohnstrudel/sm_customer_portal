@@ -10,7 +10,7 @@ const appElement = document.getElementById("app");
 const initialPage = appElement?.dataset.page ? JSON.parse(appElement.dataset.page) : undefined;
 
 void createInertiaApp({
-  progress: { color: "#F2557D", showSpinner: false },
+  progress: { color: "#4c6ef5", showSpinner: false },
   page: initialPage,
   resolve: async (name) => {
     const page = (await resolvePage(name)) as PageWithLayout;

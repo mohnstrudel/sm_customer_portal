@@ -1,4 +1,5 @@
 import { Head } from "@inertiajs/react";
+import FigureIcon from "@/components/FigureIcon";
 
 type MagicLinkSentProps = {
   t: {
@@ -12,13 +13,18 @@ export default function MagicLinkSent({ t }: MagicLinkSentProps) {
     <>
       <Head title={t.title} />
 
-      <section className="mx-auto max-w-md border-4 border-espresso bg-vanilla p-6 text-center shadow-[6px_6px_0_0] shadow-espresso">
-        <div className="text-4xl" aria-hidden="true">
-          📬
+      <div className="mx-auto flex max-w-md flex-col items-center text-center">
+        <FigureIcon
+          hair="#4dabf7"
+          dress="#94d82d"
+          base="#9775fa"
+          className="h-[80px] w-[68px] [animation:bob_1.6s_ease-in-out_infinite]"
+        />
+        <div className="card mt-4 w-full rounded-3xl p-7">
+          <h1 className="font-display text-2xl">{t.title}</h1>
+          <p className="mt-2 text-muted">{t.body}</p>
         </div>
-        <h1 className="mt-3 font-display text-xl text-espresso">{t.title}</h1>
-        <p className="mt-2 text-espresso/80">{t.body}</p>
-      </section>
+      </div>
     </>
   );
 }

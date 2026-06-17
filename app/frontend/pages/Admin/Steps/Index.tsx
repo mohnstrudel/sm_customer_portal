@@ -19,47 +19,42 @@ export default function AdminSteps({ steps, new_path }: Props) {
   return (
     <>
       <Head title="Tracking-Schritte" />
-      <div className="flex items-center justify-between">
-        <h1 className="font-display text-xl">Tracking-Schritte</h1>
-        <Link href={new_path} className="border-2 border-cream/40 bg-pistachio px-4 py-2 text-sm text-espresso">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="font-display text-2xl">Tracking-Schritte</h1>
+        <Link href={new_path} className="btn btn-primary btn-sm">
           + Neuer Schritt
         </Link>
       </div>
 
-      <table className="mt-4 w-full text-sm">
-        <thead>
-          <tr className="text-left text-cream/60">
-            <th className="py-2">#</th>
-            <th>Titel (DE)</th>
-            <th>Visual</th>
-            <th></th>
-          </tr>
-        </thead>
-        <tbody>
+      <div className="panel mt-5">
+        <div className="grid grid-cols-[60px_1fr_140px_120px] gap-3 panel-head eyebrow">
+          <span>#</span>
+          <span>Titel (DE)</span>
+          <span>Visual</span>
+          <span></span>
+        </div>
+        <div className="px-5">
           {steps.map((s) => (
-            <tr key={s.id} className="border-t border-cream/10">
-              <td className="py-2">{s.position}</td>
-              <td>{s.title}</td>
-              <td className="text-cream/60">{s.visual}</td>
-              <td className="text-right">
-                <Link href={s.edit_path} className="mr-4 underline-offset-4 hover:underline">
+            <div
+              key={s.id}
+              className="grid grid-cols-[60px_1fr_140px_120px] items-center gap-3 border-b border-divider py-3.5"
+            >
+              <span className="font-display font-semibold">{s.position}</span>
+              <span className="font-display font-medium">{s.title}</span>
+              <span className="text-sm text-muted">{s.visual}</span>
+              <span className="text-right text-sm">
+                <Link href={s.edit_path} className="font-semibold text-blue no-underline hover:underline">
                   Bearbeiten
                 </Link>
-                <button onClick={() => destroy(s.delete_path)} className="cursor-pointer text-cherry">
+                <button onClick={() => destroy(s.delete_path)} className="ml-3 cursor-pointer text-muted hover:text-ink">
                   Löschen
                 </button>
-              </td>
-            </tr>
+              </span>
+            </div>
           ))}
-          {steps.length === 0 ? (
-            <tr>
-              <td colSpan={4} className="py-4 text-cream/50">
-                Noch keine Schritte angelegt.
-              </td>
-            </tr>
-          ) : null}
-        </tbody>
-      </table>
+          {steps.length === 0 ? <div className="py-6 text-muted">Noch keine Schritte angelegt.</div> : null}
+        </div>
+      </div>
     </>
   );
 }

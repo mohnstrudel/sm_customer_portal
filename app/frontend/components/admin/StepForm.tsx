@@ -37,56 +37,50 @@ export default function StepForm({ step, visuals, action, method }: Props) {
     else form.post(action);
   }
 
-  const field = "w-full border-2 border-cream/30 bg-cocoa px-3 py-2 outline-none focus:border-strawberry";
-
   return (
-    <form onSubmit={submit} className="mt-4 flex max-w-2xl flex-col gap-4">
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        <label className="text-sm">
-          Titel (DE)
-          <input className={field} value={form.data.title_de} onChange={(e) => form.setData("title_de", e.target.value)} />
-        </label>
-        <label className="text-sm">
-          Titel (EN)
-          <input className={field} value={form.data.title_en} onChange={(e) => form.setData("title_en", e.target.value)} />
-        </label>
-        <label className="text-sm">
-          Beschreibung (DE)
-          <textarea className={field} value={form.data.description_de} onChange={(e) => form.setData("description_de", e.target.value)} />
-        </label>
-        <label className="text-sm">
-          Beschreibung (EN)
-          <textarea className={field} value={form.data.description_en} onChange={(e) => form.setData("description_en", e.target.value)} />
-        </label>
-        <label className="text-sm">
-          ETA-Text (DE)
-          <input className={field} placeholder="~5–7 Tage" value={form.data.eta_text_de} onChange={(e) => form.setData("eta_text_de", e.target.value)} />
-        </label>
-        <label className="text-sm">
-          ETA-Text (EN)
-          <input className={field} placeholder="~5–7 days" value={form.data.eta_text_en} onChange={(e) => form.setData("eta_text_en", e.target.value)} />
-        </label>
-        <label className="text-sm">
-          Position
-          <input type="number" className={field} value={form.data.position} onChange={(e) => form.setData("position", Number(e.target.value))} />
-        </label>
-        <label className="text-sm">
-          Visual
-          <select className={field} value={form.data.visual} onChange={(e) => form.setData("visual", e.target.value)}>
+    <form onSubmit={submit} className="card mt-5 max-w-2xl rounded-3xl">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div>
+          <label className="label-eyebrow">Titel (DE)</label>
+          <input className="input" value={form.data.title_de} onChange={(e) => form.setData("title_de", e.target.value)} />
+        </div>
+        <div>
+          <label className="label-eyebrow">Titel (EN)</label>
+          <input className="input" value={form.data.title_en} onChange={(e) => form.setData("title_en", e.target.value)} />
+        </div>
+        <div>
+          <label className="label-eyebrow">Beschreibung (DE)</label>
+          <textarea className="input" rows={3} value={form.data.description_de} onChange={(e) => form.setData("description_de", e.target.value)} />
+        </div>
+        <div>
+          <label className="label-eyebrow">Beschreibung (EN)</label>
+          <textarea className="input" rows={3} value={form.data.description_en} onChange={(e) => form.setData("description_en", e.target.value)} />
+        </div>
+        <div>
+          <label className="label-eyebrow">ETA-Text (DE)</label>
+          <input className="input" placeholder="~5–7 Tage" value={form.data.eta_text_de} onChange={(e) => form.setData("eta_text_de", e.target.value)} />
+        </div>
+        <div>
+          <label className="label-eyebrow">ETA-Text (EN)</label>
+          <input className="input" placeholder="~5–7 days" value={form.data.eta_text_en} onChange={(e) => form.setData("eta_text_en", e.target.value)} />
+        </div>
+        <div>
+          <label className="label-eyebrow">Position</label>
+          <input type="number" className="input" value={form.data.position} onChange={(e) => form.setData("position", Number(e.target.value))} />
+        </div>
+        <div>
+          <label className="label-eyebrow">Visual</label>
+          <select className="input" value={form.data.visual} onChange={(e) => form.setData("visual", e.target.value)}>
             {visuals.map((v) => (
               <option key={v} value={v}>
                 {v}
               </option>
             ))}
           </select>
-        </label>
+        </div>
       </div>
 
-      <button
-        type="submit"
-        disabled={form.processing}
-        className="w-fit cursor-pointer border-2 border-cream/40 bg-strawberry px-4 py-2 text-cream disabled:opacity-60"
-      >
+      <button type="submit" disabled={form.processing} className="btn btn-primary mt-5">
         Speichern
       </button>
     </form>
