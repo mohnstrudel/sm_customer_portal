@@ -1,5 +1,6 @@
 import { Head } from "@inertiajs/react";
 import OrderCard from "@/components/tracking/OrderCard";
+import FigureIcon from "@/components/FigureIcon";
 import type { OrderView } from "@/components/tracking/types";
 
 type Props = {
@@ -21,7 +22,10 @@ export default function DashboardIndex({ orders, t }: Props) {
           ))}
         </div>
       ) : (
-        <p className="mt-7 text-faint">{t.empty}</p>
+        <div className="card mt-7 flex flex-col items-center gap-3 py-12 text-center">
+          <FigureIcon className="h-[72px] w-[60px] [animation:bob_1.6s_ease-in-out_infinite]" />
+          <p className="text-faint">{t.empty}</p>
+        </div>
       )}
     </>
   );

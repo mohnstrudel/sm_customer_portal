@@ -1,4 +1,9 @@
 de:
+  nav:
+    orders: "Bestellungen"
+    chat: "Support-Chat"
+    email: "E-Mail"
+    logout: "Abmelden"
   tracking:
     updating: "Status wird aktualisiert"
   dashboard:

@@ -36,6 +36,7 @@ Rails.application.routes.draw do
     resources :messages, only: %i[create]
   end
   resource :support_email, only: %i[new create]
+  get "locale/:locale", to: "locales#update", as: :set_locale
 
   # Defines the root path route ("/")
   root "dashboard#index"

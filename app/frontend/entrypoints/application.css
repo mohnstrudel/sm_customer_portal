@@ -177,6 +177,20 @@
     @apply bg-blue text-white;
   }
 
+  /* Language toggle */
+  .locale-toggle {
+    @apply inline-flex items-center gap-0.5 rounded-full border border-border p-1;
+    background: var(--color-tile);
+  }
+  .locale-pill {
+    @apply cursor-pointer rounded-full px-3 py-1 text-xs font-semibold text-muted no-underline;
+    font-family: var(--font-display);
+  }
+  .locale-pill-active {
+    @apply bg-surface text-ink;
+    box-shadow: 0 2px 8px rgb(43 36 64 / 0.14);
+  }
+
   /* App chrome */
   .app-header {
     @apply sticky top-0 z-30 flex flex-wrap items-center gap-4 border-b border-border px-6 py-3.5 backdrop-blur;
