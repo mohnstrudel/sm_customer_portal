@@ -1,3 +1,3 @@
 class Current < ActiveSupport::CurrentAttributes
-  attribute :session, :customer
+  attribute :session, :customer, :admin_user
 end

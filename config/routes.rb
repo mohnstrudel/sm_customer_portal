@@ -16,6 +16,20 @@ Rails.application.routes.draw do
   get "magic_link/sent", to: "magic_links#sent", as: :magic_link_sent
   get "auth/:token", to: "magic_links#show", as: :magic_link_verify
 
+  # Internal admin: warehouse → customer-step mapping
+  namespace :admin do
+    get "login", to: "sessions#new", as: :login
+    post "login", to: "sessions#create"
+    delete "logout", to: "sessions#destroy", as: :logout
+
+    resources :steps, except: %i[show]
+    resources :mappings, only: %i[update]
+    resources :warehouses, only: %i[index] do
+      post :sync, on: :collection
+    end
+    root to: "warehouses#index"
+  end
+
   # Defines the root path route ("/")
   root "home#index"
 end

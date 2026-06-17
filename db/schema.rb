@@ -10,10 +10,18 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_06_17_120000) do
+ActiveRecord::Schema[8.1].define(version: 2026_06_17_130000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "citext"
   enable_extension "pg_catalog.plpgsql"
+
+  create_table "admin_users", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.string "email", null: false
+    t.string "password_digest", null: false
+    t.datetime "updated_at", null: false
+    t.index ["email"], name: "index_admin_users_on_email", unique: true
+  end
 
   create_table "customers", force: :cascade do |t|
     t.datetime "created_at", null: false
@@ -49,6 +57,29 @@ ActiveRecord::Schema[8.1].define(version: 2026_06_17_120000) do
     t.index ["token_digest"], name: "index_sessions_on_token_digest", unique: true
   end
 
+  create_table "warehouse_mappings", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.string "storemate_warehouse_id", null: false
+    t.string "storemate_warehouse_name"
+    t.datetime "synced_at"
+    t.datetime "updated_at", null: false
+    t.bigint "warehouse_step_id"
+    t.index ["storemate_warehouse_id"], name: "index_warehouse_mappings_on_storemate_warehouse_id", unique: true
+    t.index ["warehouse_step_id"], name: "index_warehouse_mappings_on_warehouse_step_id"
+  end
+
+  create_table "warehouse_steps", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.jsonb "description", default: {}, null: false
+    t.jsonb "eta_text", default: {}, null: false
+    t.integer "position", default: 0, null: false
+    t.jsonb "title", default: {}, null: false
+    t.datetime "updated_at", null: false
+    t.string "visual", default: "generic", null: false
+    t.index ["position"], name: "index_warehouse_steps_on_position"
+  end
+
   add_foreign_key "magic_link_tokens", "customers"
   add_foreign_key "sessions", "customers"
+  add_foreign_key "warehouse_mappings", "warehouse_steps"
 end
