@@ -1,0 +1,13 @@
+doctype html
+html lang=I18n.locale.to_s
+  head
+    title Handsome Cake
+    meta name="viewport" content="width=device-width,initial-scale=1"
+    = csrf_meta_tags
+    = csp_meta_tag
+    = vite_client_tag
+    = vite_react_refresh_tag
+    = vite_stylesheet_tag "application"
+    = vite_typescript_tag "inertia"
+  body.min-h-screen
+    = yield

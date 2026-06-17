@@ -1,0 +1,44 @@
+{
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite dev",
+    "build": "vite build",
+    "test": "vitest",
+    "test:run": "vitest run",
+    "lint": "oxlint app/frontend",
+    "lint:fix": "oxlint app/frontend --fix",
+    "format": "oxfmt app/frontend",
+    "format:check": "oxfmt --check app/frontend",
+    "heroku-postbuild": "pnpm build"
+  },
+  "dependencies": {
+    "@inertiajs/react": "^3.3.1",
+    "@js-from-routes/client": "^1.0.4",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7"
+  },
+  "devDependencies": {
+    "@inertiajs/vite": "^3.3.1",
+    "@tailwindcss/vite": "^4.3.0",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.2",
+    "@testing-library/user-event": "^14.6.1",
+    "@types/node": "^25.9.2",
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.2",
+    "jsdom": "^29.1.1",
+    "oxfmt": "^0.52.0",
+    "oxlint": "^1.69.0",
+    "tailwindcss": "^4.3.0",
+    "typescript": "^6.0.3",
+    "vite": "^8.0.16",
+    "vite-plugin-ruby": "^5.2.2",
+    "vitest": "^4.1.8"
+  },
+  "engines": {
+    "node": "24.x"
+  },
+  "packageManager": "pnpm@11.5.2"
+}

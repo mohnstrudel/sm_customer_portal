@@ -1,0 +1,34 @@
+@import "tailwindcss";
+
+/* === Handsome Cake — chocolate + sprinkle pixel theme === */
+@theme {
+  /* Chocolate neutrals */
+  --color-espresso: #27201b;
+  --color-cocoa: #38291f;
+  --color-chocolate: #5c3d2a;
+  --color-milk: #7a5235;
+  --color-caramel: #a9713f;
+  --color-toffee: #c98a4b;
+  --color-latte: #d8b68a;
+  --color-cream: #f4e7ce;
+  --color-vanilla: #fbf5e9;
+
+  /* Candy accents (sprinkles) */
+  --color-strawberry: #f2557d;
+  --color-honey: #f7b33d;
+  --color-pistachio: #6fbe6e;
+  --color-blueberry: #5c8fd6;
+  --color-grape: #9b6bd0;
+  --color-cherry: #d83a34;
+
+  /* Fonts — pixel display, readable companion sans for body.
+     Webfonts get wired up in a later phase; fall back to monospace for now. */
+  --font-display: "Silkscreen", "Press Start 2P", ui-monospace, monospace;
+  --font-pixel: "Pixelify Sans", ui-monospace, monospace;
+}
+
+@layer base {
+  body {
+    @apply bg-cream text-espresso antialiased;
+  }
+}
