@@ -1,3 +1,23 @@
 de:
   home:
     welcome: "Verfolge deine Bestellung und plaudere mit uns – im süßesten Pixel-Universum."
+  auth:
+    login_required: "Bitte melde dich an, um fortzufahren."
+    logged_out: "Du wurdest abgemeldet."
+    signed_in: "Willkommen zurück! 🍰"
+    link_invalid: "Dieser Link ist ungültig oder abgelaufen."
+    login:
+      title: "Bestellung verfolgen"
+      order_number: "Bestellnummer"
+      email: "E-Mail-Adresse"
+      submit: "Magic Link senden"
+      hint: "Gib Bestellnummer und E-Mail ein – wir schicken dir einen Login-Link."
+    sent:
+      title: "Check deine Mailbox!"
+      body: "Falls Bestellnummer und E-Mail zusammenpassen, ist ein Login-Link zu dir unterwegs. Er ist 15 Minuten gültig."
+  customer_mailer:
+    magic_link:
+      subject: "Dein Login-Link für Handsome Cake"
+      greeting: "Hallo!"
+      body: "Klick auf den Button, um dich in deinem Bestellportal anzumelden. Der Link ist 15 Minuten gültig."
+      button: "Jetzt anmelden"

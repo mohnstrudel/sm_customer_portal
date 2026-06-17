@@ -9,6 +9,13 @@ Rails.application.routes.draw do
   # get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
   # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
 
+  # Customer authentication (magic link)
+  get "login", to: "sessions#new", as: :login
+  delete "logout", to: "sessions#destroy", as: :logout
+  post "magic_link", to: "magic_links#create", as: :magic_link
+  get "magic_link/sent", to: "magic_links#sent", as: :magic_link_sent
+  get "auth/:token", to: "magic_links#show", as: :magic_link_verify
+
   # Defines the root path route ("/")
   root "home#index"
 end

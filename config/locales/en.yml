@@ -1,3 +1,23 @@
 en:
   home:
     welcome: "Track your order and chat with us — in the sweetest little pixel universe."
+  auth:
+    login_required: "Please sign in to continue."
+    logged_out: "You have been signed out."
+    signed_in: "Welcome back! 🍰"
+    link_invalid: "This link is invalid or has expired."
+    login:
+      title: "Track your order"
+      order_number: "Order number"
+      email: "Email address"
+      submit: "Send magic link"
+      hint: "Enter your order number and email — we'll send you a login link."
+    sent:
+      title: "Check your mailbox!"
+      body: "If your order number and email match, a login link is on its way. It is valid for 15 minutes."
+  customer_mailer:
+    magic_link:
+      subject: "Your login link for Handsome Cake"
+      greeting: "Hello!"
+      body: "Tap the button to sign in to your order portal. The link is valid for 15 minutes."
+      button: "Sign in now"
