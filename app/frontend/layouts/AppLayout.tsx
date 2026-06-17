@@ -8,8 +8,12 @@ type SharedProps = {
 };
 
 export default function AppLayout({ children }: { children: ReactNode }) {
-  const { auth, flash } = usePage().props as SharedProps;
+  const page = usePage();
+  const { auth, flash } = page.props as SharedProps;
   const customer = auth?.customer;
+
+  const ordersActive = page.url === "/" || page.url.startsWith("/orders");
+  const chatActive = page.url.startsWith("/conversations");
 
   return (
     <div className="min-h-screen">
@@ -20,12 +24,22 @@ export default function AppLayout({ children }: { children: ReactNode }) {
         </Link>
 
         {customer ? (
-          <div className="ml-auto flex items-center gap-3">
-            <span className="hidden text-sm text-muted sm:inline">{customer.email}</span>
-            <Link href="/logout" method="delete" as="button" className="btn btn-ghost btn-sm">
-              Abmelden
-            </Link>
-          </div>
+          <>
+            <nav className="ml-2 flex gap-1">
+              <Link href="/" className={ordersActive ? "nav-pill nav-pill-active" : "nav-pill"}>
+                Bestellungen
+              </Link>
+              <Link href="/conversations" className={chatActive ? "nav-pill nav-pill-active" : "nav-pill"}>
+                Support-Chat
+              </Link>
+            </nav>
+            <div className="ml-auto flex items-center gap-3">
+              <span className="hidden text-sm text-muted sm:inline">{customer.email}</span>
+              <Link href="/logout" method="delete" as="button" className="btn btn-ghost btn-sm">
+                Abmelden
+              </Link>
+            </div>
+          </>
         ) : null}
       </header>
 

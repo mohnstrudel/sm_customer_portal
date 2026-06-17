@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_06_17_130000) do
+ActiveRecord::Schema[8.1].define(version: 2026_06_17_140000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "citext"
   enable_extension "pg_catalog.plpgsql"
@@ -21,6 +21,17 @@ ActiveRecord::Schema[8.1].define(version: 2026_06_17_130000) do
     t.string "password_digest", null: false
     t.datetime "updated_at", null: false
     t.index ["email"], name: "index_admin_users_on_email", unique: true
+  end
+
+  create_table "conversations", force: :cascade do |t|
+    t.datetime "archived_at"
+    t.datetime "created_at", null: false
+    t.bigint "customer_id", null: false
+    t.string "status", default: "active", null: false
+    t.datetime "updated_at", null: false
+    t.index ["customer_id", "status"], name: "index_conversations_on_customer_id_and_status"
+    t.index ["customer_id"], name: "index_conversations_on_customer_id"
+    t.index ["customer_id"], name: "index_one_active_conversation_per_customer", unique: true, where: "((status)::text = 'active'::text)"
   end
 
   create_table "customers", force: :cascade do |t|
@@ -41,6 +52,15 @@ ActiveRecord::Schema[8.1].define(version: 2026_06_17_130000) do
     t.datetime "updated_at", null: false
     t.index ["customer_id"], name: "index_magic_link_tokens_on_customer_id"
     t.index ["token_digest"], name: "index_magic_link_tokens_on_token_digest", unique: true
+  end
+
+  create_table "messages", force: :cascade do |t|
+    t.text "content", null: false
+    t.bigint "conversation_id", null: false
+    t.datetime "created_at", null: false
+    t.string "role", null: false
+    t.datetime "updated_at", null: false
+    t.index ["conversation_id"], name: "index_messages_on_conversation_id"
   end
 
   create_table "sessions", force: :cascade do |t|
@@ -79,7 +99,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_06_17_130000) do
     t.index ["position"], name: "index_warehouse_steps_on_position"
   end
 
+  add_foreign_key "conversations", "customers"
   add_foreign_key "magic_link_tokens", "customers"
+  add_foreign_key "messages", "conversations"
   add_foreign_key "sessions", "customers"
   add_foreign_key "warehouse_mappings", "warehouse_steps"
 end

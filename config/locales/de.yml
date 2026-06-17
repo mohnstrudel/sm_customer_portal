@@ -18,6 +18,17 @@ de:
     qty: "Menge:"
     total: "Gesamt"
     mascot_note: "Deine Sammelstücke reisen gut gepolstert zu dir – jede Figur wird vor dem Versand einzeln geprüft!"
+  chat:
+    title: "Support-Chat"
+    conversations: "Unterhaltungen"
+    placeholder: "Schreib eine Nachricht…"
+    send: "Senden"
+    online: "Online"
+    new: "Neuer Chat"
+    archived: "Archiviert – nur Lesen"
+    archived_short: "archiviert"
+    empty: "Stell mir deine erste Frage!"
+    active_label: "Aktueller Chat"
   auth:
     login_required: "Bitte melde dich an, um fortzufahren."
     logged_out: "Du wurdest abgemeldet."

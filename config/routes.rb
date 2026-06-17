@@ -32,6 +32,9 @@ Rails.application.routes.draw do
   end
 
   resources :orders, only: %i[show]
+  resources :conversations, only: %i[index show create] do
+    resources :messages, only: %i[create]
+  end
 
   # Defines the root path route ("/")
   root "dashboard#index"

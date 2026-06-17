@@ -1,0 +1,5 @@
+archive_stale_conversations:
+  cron: "0 3 * * *"
+  class: "Support::ArchiveStaleConversationsJob"
+  queue: default
+  description: "Archive conversations open for more than a week"

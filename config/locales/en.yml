@@ -18,6 +18,17 @@ en:
     qty: "Qty:"
     total: "Total"
     mascot_note: "Your collectibles travel well-cushioned to you – every figure is inspected before shipping!"
+  chat:
+    title: "Support Chat"
+    conversations: "Conversations"
+    placeholder: "Type a message…"
+    send: "Send"
+    online: "Online"
+    new: "New chat"
+    archived: "Archived – read only"
+    archived_short: "archived"
+    empty: "Ask me your first question!"
+    active_label: "Current chat"
   auth:
     login_required: "Please sign in to continue."
     logged_out: "You have been signed out."
