@@ -18,6 +18,16 @@ en:
     qty: "Qty:"
     total: "Total"
     mascot_note: "Your collectibles travel well-cushioned to you – every figure is inspected before shipping!"
+  support_email:
+    title: "Email Support"
+    subtitle: "Write to us – we reply within a day."
+    subject: "Subject"
+    order: "Order (optional)"
+    order_none: "—"
+    message: "Your message"
+    send: "Send"
+    sent: "Message sent! We'll be in touch soon. 🍫"
+    blank: "Please write us a message."
   chat:
     title: "Support Chat"
     conversations: "Conversations"

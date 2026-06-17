@@ -1,0 +1,4 @@
+<p><strong>Von:</strong> <%= @customer_email %></p>
+<% if @order_ref %><p><strong>Bestellung:</strong> <%= @order_ref %></p><% end %>
+<hr>
+<p><%= simple_format(@body) %></p>

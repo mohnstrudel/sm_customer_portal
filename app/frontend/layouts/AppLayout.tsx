@@ -14,6 +14,7 @@ export default function AppLayout({ children }: { children: ReactNode }) {
 
   const ordersActive = page.url === "/" || page.url.startsWith("/orders");
   const chatActive = page.url.startsWith("/conversations");
+  const emailActive = page.url.startsWith("/support_email");
 
   return (
     <div className="min-h-screen">
@@ -31,6 +32,9 @@ export default function AppLayout({ children }: { children: ReactNode }) {
               </Link>
               <Link href="/conversations" className={chatActive ? "nav-pill nav-pill-active" : "nav-pill"}>
                 Support-Chat
+              </Link>
+              <Link href="/support_email/new" className={emailActive ? "nav-pill nav-pill-active" : "nav-pill"}>
+                E-Mail
               </Link>
             </nav>
             <div className="ml-auto flex items-center gap-3">

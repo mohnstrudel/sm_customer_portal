@@ -18,6 +18,16 @@ de:
     qty: "Menge:"
     total: "Gesamt"
     mascot_note: "Deine Sammelstücke reisen gut gepolstert zu dir – jede Figur wird vor dem Versand einzeln geprüft!"
+  support_email:
+    title: "E-Mail Support"
+    subtitle: "Schreib uns – wir antworten innerhalb eines Tages."
+    subject: "Betreff"
+    order: "Bestellung (optional)"
+    order_none: "—"
+    message: "Deine Nachricht"
+    send: "Absenden"
+    sent: "Nachricht gesendet! Wir melden uns bald. 🍫"
+    blank: "Bitte schreib uns eine Nachricht."
   chat:
     title: "Support-Chat"
     conversations: "Unterhaltungen"
