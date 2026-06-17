@@ -17,11 +17,14 @@ module StoreMate
     private
 
     def build_client
-      if ENV.fetch("STOREMATE_API_MODE", "fake") == "live"
-        HttpClient.new
-      else
-        FakeClient.new
-      end
+      source =
+        if ENV.fetch("STOREMATE_API_MODE", "fake") == "live"
+          HttpClient.new
+        else
+          FakeClient.new
+        end
+
+      Cached.new(source)
     end
   end
 end
