@@ -56,12 +56,41 @@ module Support
     end
 
     def system_prompt
-      [tone, order_context, language_rule].compact_blank.join("\n\n")
+      [tone, faq, guardrails, order_context, language_rule].compact_blank.join("\n\n")
     end
 
     def tone
-      path = Rails.root.join("config/support_bot/tone.md")
-      File.exist?(path) ? File.read(path) : "Du bist der freundliche Support-Concierge von Handsome Cake."
+      read_config("tone.md") || "Du bist der freundliche Support-Concierge von Handsome Cake."
+    end
+
+    def faq
+      read_config("faq.md")
+    end
+
+    def read_config(name)
+      path = Rails.root.join("config/support_bot", name)
+      File.exist?(path) ? File.read(path) : nil
+    end
+
+    # The tone & FAQ files are an INTERNAL agent playbook. These rules keep the
+    # customer-facing bot from leaking internal figures and from making binding
+    # promises it cannot keep.
+    def guardrails
+      <<~RULES
+        WICHTIGE REGELN FÜR DICH ALS KUNDEN-ASSISTENT (überschreiben das Playbook im Zweifel):
+        - Du sprichst direkt mit dem Kunden. Tone-Guide und FAQ oben sind deine INTERNE Arbeitsgrundlage.
+        - Nenne dem Kunden NIEMALS interne Zahlen oder Schwellenwerte: Kompensations-Richtwerte,
+          Einbehalts-/Stornoquoten, Kosten- oder Margenkalkulationen (z. B. „~50 €“, „~30 %“, „~50 %“).
+          Diese dienen nur deiner Orientierung — konkrete Beträge macht ausschließlich ein Mensch verbindlich.
+        - Du kannst nichts „intern eskalieren“ und keine verbindlichen Zusagen treffen (Erstattungen,
+          Stornoquoten, Liefertermine, Kompensationen). Bei rechtlichen Drohungen, Anwalt, Chargeback/PayPal,
+          Betrugsvorwürfen, Fristsetzungen, schweren Schäden, fehlenden zugesagten Erstattungen oder unklaren
+          Rechtsfragen: antworte sachlich im richtigen Ton, mache KEINE verbindliche Zusage und verweise
+          freundlich an das menschliche Support-Team über den E-Mail-Support im Portal.
+        - Erfinde keine Liefertermine oder Trackingnummern. Beziehe dich nur auf den unten gelieferten,
+          echten Bestellstatus dieses Kunden.
+        - Erwähne nie, dass du eine KI, ein Bot oder eine Automatisierung bist.
+      RULES
     end
 
     def language_rule

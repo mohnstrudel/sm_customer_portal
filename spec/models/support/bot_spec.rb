@@ -37,5 +37,16 @@ RSpec.describe Support::Bot do
       expect(StoreMate.client).to receive(:orders_for).with(email: "kunde@example.com").and_call_original
       described_class.reply(conversation:, customer:)
     end
+
+    it "feeds the tone guide, FAQ and guardrails into the system prompt" do
+      system_sent = nil
+      allow(messages_api).to receive(:create) { |**kw| system_sent = kw[:system]; response }
+
+      described_class.reply(conversation:, customer:)
+
+      expect(system_sent).to include("Tone & Voice")    # from tone.md
+      expect(system_sent).to include("Support FAQ")      # from faq.md
+      expect(system_sent).to include("interne Zahlen")   # from guardrails
+    end
   end
 end
