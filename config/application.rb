@@ -42,6 +42,10 @@ module SmCustomerPortal
     # Background jobs via Sidekiq (Redis).
     config.active_job.queue_adapter = :sidekiq
 
+    # We don't generate Active Storage image variants — silence the
+    # image_processing-gem warning instead of pulling the dependency in.
+    config.active_storage.variant_processor = :disabled
+
     # Bilingual customer UI (German default).
     config.i18n.available_locales = %i[de en]
     config.i18n.default_locale = :de
